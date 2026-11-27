@@ -1,4 +1,4 @@
-#! python3
+#! python3 ok
 import sys
 
 if __name__ == "__main__":

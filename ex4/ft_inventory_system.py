@@ -50,8 +50,11 @@ if __name__ == "__main__":
             most_abdt = item
         if least_abdt == "" or inventory[least_abdt] > inventory[item]:
             least_abdt = item
-        print(f"Item {item} represents {round((inventory[item] / total_qtd) * 100, 1)}%")
-    print(f"Item most abundant: {most_abdt} with quantity {inventory[most_abdt]}")
-    print(f"Item least abundant: {least_abdt} with quantity {inventory[least_abdt]}")
+        print(f"Item {item} represents "
+              "{round((inventory[item] / total_qtd) * 100, 1)}%")
+    print("Item most abundant: "
+          f"{most_abdt} with quantity {inventory[most_abdt]}")
+    print("Item least abundant: "
+          f"{least_abdt} with quantity {inventory[least_abdt]}")
     inventory.update({"magic_item": 1})
     print(f"Updated inventory: {inventory}")

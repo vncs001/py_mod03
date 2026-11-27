@@ -42,8 +42,8 @@ if __name__ == "__main__":
     print(f"It includes: X={first_pos[0]}, "
           f"Y={first_pos[1]}, "
           f"Z={first_pos[2]}")
-    dc: float = distance_formula(center, first_pos)
-    print(f"Distance to center: {dc}\n")
+    dc1: float = distance_formula(center, first_pos)
+    print(f"Distance to center: {dc1}\n")
 
     print("Get a second set of coordinates")
     second_pos: tuple = get_player_pos()

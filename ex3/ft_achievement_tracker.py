@@ -47,11 +47,11 @@ if __name__ == "__main__":
     print(f"Common achievemens: {comm}\n")
 
     for name, achvs in players.items():
-        other: set[str] = set()
+        other1: set[str] = set() # other -> other1
         for other_name, other_achvs in players.items():
             if other_name != name:
-                other = other.union(other_achvs)
-        exclusive = achvs.difference(other)
+                other1 = other1.union(other_achvs)
+        exclusive = achvs.difference(other1)
         print(f"Only {name} has: {exclusive}")
 
     print("\n")
