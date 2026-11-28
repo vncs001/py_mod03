@@ -23,32 +23,38 @@ def gen_player_achievements() -> set[str]:
 if __name__ == "__main__":
     print("=== Achievement Tracker System ===\n")
 
-    players = {
-        "Alice": gen_player_achievements(),
-        "Bob": gen_player_achievements(),
-        "Charlie": gen_player_achievements(),
-        "Dylan": gen_player_achievements()
-    }
+    # players = {
+    #     "Alice": gen_player_achievements(),
+    #     "Bob": gen_player_achievements(),
+    #     "Charlie": gen_player_achievements(),
+    #     "Dylan": gen_player_achievements()
+    # }
+    players: list[tuple[str, set[str]]] = [
+        ("Alice", gen_player_achievements()),
+        ("Bob", gen_player_achievements()),
+        ("Charlie", gen_player_achievements()),
+        ("Dylan", gen_player_achievements()),
+    ]
 
     diff: set[str] = set()
     comm: set[str] = set()
 
-    for player in players:
-        print(f"Player {player}: {players[player]}\n")
+    for player, achvs in players:
+        print(f"Player {player}: {achvs}\n")
 
-    for achvs in players.values():
+    for _, achvs in players:
         diff = diff.union(achvs)
-        if comm == set():
-            comm = achvs
-        else:
-            comm = comm.intersection(achvs)
+
+    comm = diff
+    for _, achvs in players:
+        comm = comm.intersection(achvs)
 
     print(f"All distinct achievements: {diff}\n")
-    print(f"Common achievemens: {comm}\n")
+    print(f"Common achievements: {comm}\n")
 
-    for name, achvs in players.items():
-        other1: set[str] = set() # other -> other1
-        for other_name, other_achvs in players.items():
+    for name, achvs in players:
+        other1: set[str] = set()
+        for other_name, other_achvs in players:
             if other_name != name:
                 other1 = other1.union(other_achvs)
         exclusive = achvs.difference(other1)
@@ -56,9 +62,9 @@ if __name__ == "__main__":
 
     print("\n")
 
-    for name, achvs in players.items():
+    for name, achvs in players:
         other: set[str] = set()
-        for other_name, other_achvs in players.items():
+        for other_name, other_achvs in players:
             if other_name != name:
                 other = other.union(other_achvs)
         missing = other.difference(achvs)

@@ -2,7 +2,7 @@
 import sys
 
 
-def score_display(lst: list[str]):
+def score_display(lst: list[str]) -> None:
     try:
         lst_nbr: list[int] = []
         for arg in lst[1:]:

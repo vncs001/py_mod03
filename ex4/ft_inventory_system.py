@@ -17,7 +17,9 @@ def fill_inventory(items: list[str]) -> dict[str, int]:
                 val = int(key_val[1])
             except ValueError as e:
                 raise ValueError(f"Quantity error for '{key_val[0]}': {e}")
-
+            if val <= 0:
+                raise ValueError(f"Quantity error for '{key_val[0]}': "
+                                 "quantity must be positive")
             inventory[key_val[0]] = val
         except ValueError as e:
             print(e)
@@ -45,16 +47,17 @@ if __name__ == "__main__":
     print(f"Item list: {only_items}\n")
 
     print(f"Total quantity of the {total_itms} items: {total_qtd}")
-    for item in inventory:
-        if most_abdt == "" or inventory[most_abdt] < inventory[item]:
-            most_abdt = item
-        if least_abdt == "" or inventory[least_abdt] > inventory[item]:
-            least_abdt = item
-        print(f"Item {item} represents "
-              "{round((inventory[item] / total_qtd) * 100, 1)}%")
-    print("Item most abundant: "
-          f"{most_abdt} with quantity {inventory[most_abdt]}")
-    print("Item least abundant: "
-          f"{least_abdt} with quantity {inventory[least_abdt]}")
+    if total_qtd > 0:
+        for item in inventory:
+            if most_abdt == "" or inventory[most_abdt] < inventory[item]:
+                most_abdt = item
+            if least_abdt == "" or inventory[least_abdt] > inventory[item]:
+                least_abdt = item
+            print(f"Item {item} represents "
+                  f"{round((inventory[item] / total_qtd) * 100, 1)}%")
+        print("Item most abundant: "
+              f"{most_abdt} with quantity {inventory[most_abdt]}")
+        print("Item least abundant: "
+              f"{least_abdt} with quantity {inventory[least_abdt]}")
     inventory.update({"magic_item": 1})
     print(f"Updated inventory: {inventory}")

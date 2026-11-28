@@ -13,36 +13,16 @@ if __name__ == "__main__":
         ]
     print(f"Initial list of players: {players}\n")
 
-    cap: list[str] = []
-    not_cap: list[str] = []
-    for player in players:
-        if player == player.capitalize():
-            cap.append(player)
-        else:
-            not_cap.append(player)
-            cap.append(player.capitalize())
-    print(f"New list with all names capitalized: {cap}")
-    print(f"New list of capitalized names only: {not_cap}\n")
+    all_cap = [name.capitalize() for name in players]
+    only_cap = [name for name in players if name == name.capitalize()]
+    print(f"New list with all names capitalized: {all_cap}")
+    print(f"New list of capitalized names only: {only_cap}\n")
 
-    players_scores: list[tuple[str, int]] = []
-    for player in cap:
-        players_scores.append((player, random.randint(0, 1000)))
-    print(f"Score dict: {players_scores}")
+    scores = {name: random.randint(0, 1000) for name in all_cap}
+    print(f"Score dict: {scores}")
 
-    score_list: list[int] = []
-    for _, scores in players_scores:
-        score_list.append(scores)
-    average = round(sum(score_list) / len(score_list), 2)
-    print(f"Score average is {average}\n")
+    average = round(sum(scores.values()) / len(scores), 2)
+    print(f"Score average is {average}")
 
-    top5: list[tuple[str, int]] = []
-
-    for name, score in players_scores:
-        higher = 0
-        for _, other in players_scores:
-            if other > score:
-                higher += 1
-        if higher < 5:
-            top5.append((name, score))
-
-    print(f"High scores: {top5}")
+    high_scores = {name: s for name, s in scores.items() if s > average}
+    print(f"High scores: {high_scores}")

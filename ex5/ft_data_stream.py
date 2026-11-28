@@ -55,30 +55,33 @@ def gen_event() -> typing.Generator[tuple[str, str], None, None]:
             "dormir durante a reunião",
         ]
     while True:
-        hero: list[str, str] = []
-        name = names[random.randint(0, len(names) - 1)]
-        action = actions[random.randint(0, len(actions) - 1)]
-        hero = [name, action]
+        hero: tuple[str, str] = (random.choice(names), random.choice(actions))
         yield hero
+
+
+def consume_event(events: list[tuple[str, str]]
+                  ) -> typing.Generator[tuple[str, str], None, None]:
+    while events:
+        indx = random.randrange(len(events))
+        yield events.pop(indx)
 
 
 if __name__ == "__main__":
     print("=== Game Data Stream Processor ===\n")
     i = 0
     gen = gen_event()
-
     while i < 1000:
-        print(f"Event {i}: {next(gen)[0]} did action {next(gen)[1]}")
+        name, action = next(gen)
+        print(f"Event {i}: {name} did action {action}")
         i += 1
     i = 0
     coalision: list[tuple[str, str]] = []
     while i < 10:
-        coalision.append((next(gen)[0], next(gen)[1]))
+        name, action = next(gen)
+        coalision.append((name, action))
         i += 1
-    print(f"Built list of 10 events: {coalision}")
+    print(f"\nBuilt list of 10 events: {coalision}\n")
 
-    for dwarfs in list(coalision):
-        indx = random.randrange(len(coalision))
-        print(f"Got event from list {coalision[indx]}")
-        df_rm = coalision.pop(indx)
+    for dwarfs in consume_event(coalision):
+        print(f"Got event from list: {dwarfs}")
         print(f"Remains in list: {coalision}")
